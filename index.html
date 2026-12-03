@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Портфолио инженерной разработки: Telegram-боты на Python, парсеры данных, веб-приложения на Next.js, ETL-интеграции и AppSec-аудит по OWASP Top 10.">
+  <title>Портфолио разработки — Python, FastAPI, Telegram-боты, Next.js</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="В начало страницы">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Python • FastAPI • Next.js</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация по разделам">
+        <a href="#cases">Кейсы</a>
+        <a href="#standards">Стандарты</a>
+        <a href="#contact-kwork" class="nav-cta">Заказать на Kwork</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="eyebrow">Fullstack-разработка и автоматизация под ключ</p>
+        <h1>Инженерные веб-сервисы, Telegram-боты, парсеры и&nbsp;API-интеграции</h1>
+        <p class="hero-lead">
+          Разрабатываю коммерческие проекты на Python (FastAPI, Pydantic) и TypeScript (Next.js, React, Zod):
+          с модульной архитектурой, автоматическими тестами до сдачи, проверками безопасности OWASP и понятной документацией.
+        </p>
+        <div class="hero-actions">
+          <a href="#cases" class="btn btn-primary">Смотреть 5 кейсов</a>
+          <a href="#contact-kwork" class="btn btn-secondary">Обсудить проект</a>
+        </div>
+      </div>
+
+      <aside class="hero-metrics" aria-label="Инженерные принципы">
+        <div class="metric-card">
+          <span class="metric-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Слоистая архитектура</strong>
+            <p>Независимые модули маршрутов, сервисов и базы данных — легко поддерживать и развивать.</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Безопасность по OWASP Top 10</strong>
+            <p>Серверная валидация, защита от SQLi, XSS, CSRF, SSRF и хранение ключей через переменные окружения.</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-check" aria-hidden="true">✓</span>
+          <div>
+            <strong>Автотесты и документация</strong>
+            <p>Проверка сценариев в pytest / vitest до передачи заказа, схема системы, инструкция запуска и отчёт защиты.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="cases" class="cases-section container">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">Реализованные проекты</p>
+          <h2>Галерея кейсов: архитектура, тесты и безопасность</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Фильтр кейсов по направлению">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все кейсы (5)</button>
+          <button type="button" class="filter-btn" data-filter="bots" aria-pressed="false">Боты</button>
+          <button type="button" class="filter-btn" data-filter="parsing" aria-pressed="false">Парсинг</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Next.js</button>
+          <button type="button" class="filter-btn" data-filter="api" aria-pressed="false">API / ETL</button>
+          <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">AppSec</button>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card" data-category="bots">
+          <div class="case-meta">
+            <span class="case-badge">TELEGRAM-БОТЫ • PYTHON</span>
+            <span class="case-stack">FastAPI • Pydantic v2 • SQLite WAL • pytest</span>
+          </div>
+          <h3>Telegram-бот приёма заявок для бизнеса с админ-экспортом и защитой webhook</h3>
+          <p class="case-desc">
+            Коммерческий бот с пошаговой машиной состояний (имя, контакт, бюджет, задача), проверкой подписи webhook
+            через <code>hmac.compare_digest</code>, антиспам-ограничением частоты запросов, ролевым доступом к админским
+            маршрутам и выгрузкой заявок в CSV с нейтрализацией формул.
+          </p>
+          <div class="slides-row">
+            <button type="button" class="slide-trigger" data-slide-index="0" aria-label="Увеличить слайд 1 кейса 1: архитектура Telegram-бота">
+              <img src="./assets/portfolio_01_slide1.png" alt="Кейс 1, слайд 1: архитектура и модульная структура Telegram-бота" width="1920" height="1280" loading="eager">
+              <span class="slide-caption">Слайд 1 • Архитектура и решение</span>
+            </button>
+            <button type="button" class="slide-trigger" data-slide-index="1" aria-label="Увеличить слайд 2 кейса 1: автотесты и чек-лист безопасности">
+              <img src="./assets/portfolio_01_slide2.png" alt="Кейс 1, слайд 2: результаты pytest, ruff и чек-лист SECURITY.md" width="1920" height="1280" loading="eager">
+              <span class="slide-caption">Слайд 2 • Автотесты и безопасность</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="parsing">
+          <div class="case-meta">
+            <span class="case-badge">ПАРСИНГ ДАННЫХ</span>
+            <span class="case-stack">Python • httpx • BeautifulSoup4 • Pydantic v2</span>
+          </div>
+          <h3>Парсер каталога товаров на Python с валидацией и дедупликацией по SKU</h3>
+          <p class="case-desc">
+            Отказоустойчивый парсер открытых каталогов: проверяет каждую карточку через Pydantic v2, убирает дубликаты
+            по артикулу, изолирует повреждённые строки в отдельный JSON-отчёт ошибок, блокирует SSRF и защищает итоговый CSV
+            при открытии в Excel.
+          </p>
+          <div class="slides-row">
+            <button type="button" class="slide-trigger" data-slide-index="2" aria-label="Увеличить слайд 1 кейса 2: архитектура парсера каталога">
+              <img src="./assets/portfolio_02_slide1.png" alt="Кейс 2, слайд 1: архитектура парсера каталога товаров на Python" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 1 • Архитектура и решение</span>
+            </button>
+            <button type="button" class="slide-trigger" data-slide-index="3" aria-label="Увеличить слайд 2 кейса 2: тесты парсера и безопасность">
+              <img src="./assets/portfolio_02_slide2.png" alt="Кейс 2, слайд 2: прогон pytest для парсера и меры защиты" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 2 • Автотесты и безопасность</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="web">
+          <div class="case-meta">
+            <span class="case-badge">ВЕБ-РАЗРАБОТКА • NEXT.JS</span>
+            <span class="case-stack">Next.js 16 • React 19 • TypeScript Strict • Zod • Vitest</span>
+          </div>
+          <h3>Интерактивный веб-калькулятор стоимости услуг с защищённым серверным API</h3>
+          <p class="case-desc">
+            Веб-калькулятор сметы и приёма заявок на App Router и строгом TypeScript без типа <code>any</code>.
+            Расчёт стоимости перенесён на сервер для исключения подмены цены в браузере, добавлены схемы <code>Zod .strict()</code>,
+            ограничение частоты запросов, строгий CORS и заголовки CSP / HSTS.
+          </p>
+          <div class="slides-row">
+            <button type="button" class="slide-trigger" data-slide-index="4" aria-label="Увеличить слайд 1 кейса 3: архитектура веб-калькулятора Next.js">
+              <img src="./assets/portfolio_03_slide1.png" alt="Кейс 3, слайд 1: архитектура веб-калькулятора на Next.js и TypeScript" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 1 • Архитектура и решение</span>
+            </button>
+            <button type="button" class="slide-trigger" data-slide-index="5" aria-label="Увеличить слайд 2 кейса 3: тесты Vitest и ESLint">
+              <img src="./assets/portfolio_03_slide2.png" alt="Кейс 3, слайд 2: проверки tsc, eslint, vitest и чек-лист безопасности" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 2 • Автотесты и безопасность</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="api">
+          <div class="case-meta">
+            <span class="case-badge">ИНТЕГРАЦИЯ API</span>
+            <span class="case-stack">Python • httpx • SQLite • Pydantic v2 • pytest</span>
+          </div>
+          <h3>Идемпотентный ETL-модуль синхронизации прайс-листов CSV с REST API каталога</h3>
+          <p class="case-desc">
+            Модуль регулярной выгрузки прайс-листов с настраиваемым маппингом колонок и учётом SHA-256 хешей строк в SQLite:
+            повторные запуски отправляют только реальные изменения без дублей. Предусмотрен пробный режим <code>--dry-run</code>,
+            заголовок <code>Idempotency-Key</code> и подробный JSON-отчёт.
+          </p>
+          <div class="slides-row">
+            <button type="button" class="slide-trigger" data-slide-index="6" aria-label="Увеличить слайд 1 кейса 4: архитектура ETL-синхронизатора">
+              <img src="./assets/portfolio_04_slide1.png" alt="Кейс 4, слайд 1: архитектура ETL-синхронизатора CSV с REST API" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 1 • Архитектура и решение</span>
+            </button>
+            <button type="button" class="slide-trigger" data-slide-index="7" aria-label="Увеличить слайд 2 кейса 4: тесты и безопасность ETL">
+              <img src="./assets/portfolio_04_slide2.png" alt="Кейс 4, слайд 2: тесты pytest и чек-лист защиты ETL-синхронизатора" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 2 • Автотесты и безопасность</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="security">
+          <div class="case-meta">
+            <span class="case-badge">АУДИТ БЕЗОПАСНОСТИ</span>
+            <span class="case-stack">FastAPI • OWASP Top 10 • Bandit • Ruff • pytest</span>
+          </div>
+          <h3>AppSec-аудит и устранение 5 критических уязвимостей OWASP в FastAPI-сервисе</h3>
+          <p class="case-desc">
+            Аудит безопасности мини-API управления заказами с подробным отчётом «До / После». Устранены SQL-инъекция и IDOR
+            (параметризованные запросы с фильтром владельца и проверкой прав доступа), закрыт XSS, вынесены секреты с проверкой
+            при старте, добавлен потоковый лимит тела запроса и безопасные ответы об ошибках.
+          </p>
+          <div class="slides-row">
+            <button type="button" class="slide-trigger" data-slide-index="8" aria-label="Увеличить слайд 1 кейса 5: результаты аудита и исправления OWASP">
+              <img src="./assets/portfolio_05_slide1.png" alt="Кейс 5, слайд 1: AppSec-аудит и устранение уязвимостей OWASP" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 1 • Аудит «До / После»</span>
+            </button>
+            <button type="button" class="slide-trigger" data-slide-index="9" aria-label="Увеличить слайд 2 кейса 5: тесты безопасности и контроль">
+              <img src="./assets/portfolio_05_slide2.png" alt="Кейс 5, слайд 2: зелёные автотесты безопасности и чек-лист SECURITY.md" width="1920" height="1280" loading="lazy">
+              <span class="slide-caption">Слайд 2 • Автотесты и безопасность</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="standards" class="standards-section container">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">Что вы получаете в каждом проекте</p>
+          <h2>Инженерный подход вместо хрупких скриптов</h2>
+        </div>
+      </div>
+
+      <div class="standards-grid">
+        <div class="standard-item">
+          <span class="std-num">01</span>
+          <h3>Ясные границы и вопросы до старта</h3>
+          <p>Фиксирую состав работ, форматы данных и краевые сценарии до начала кода, чтобы результат совпал с ожиданиями с первого раза.</p>
+        </div>
+        <div class="standard-item">
+          <span class="std-num">02</span>
+          <h3>Автоматические тесты до сдачи</h3>
+          <p>Покрываю тестами ключевую бизнес-логику, валидацию входных данных и разграничение прав доступа до передачи архива.</p>
+        </div>
+        <div class="standard-item">
+          <span class="std-num">03</span>
+          <h3>Защита данных по умолчанию</h3>
+          <p>Параметризованные запросы к БД, защита от подмены цен и чужих записей, ограничение частоты запросов и чистые заголовки безопасности.</p>
+        </div>
+        <div class="standard-item">
+          <span class="std-num">04</span>
+          <h3>Комплект документации</h3>
+          <p>Инструкция быстрого запуска, схема архитектуры, пример конфигурации переменных окружения, паспорт безопасности и история изменений.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-kwork" class="cta-section container">
+      <div class="cta-box">
+        <div>
+          <p class="section-tag">Готовы начать</p>
+          <h2>Обсудим вашу задачу и оценим сроки</h2>
+          <p class="cta-text">
+            Опишите задачу, желаемый результат и сроки в личных сообщениях или через заказ на площадке —
+            отвечаю ежедневно с 09:00 до 22:00 (МСК).
+          </p>
+        </div>
+        <a
+          href="https://kwork.ru/user/s930"
+          class="btn btn-primary btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу на Kwork</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Коммерческая разработка: Python, FastAPI, Telegram-боты, парсинг данных, Next.js, TypeScript и аудит безопасности.</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox="true"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <p id="lightbox-title" class="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="Предыдущий слайд">←</button>
+          <span id="lb-counter" class="lb-counter" aria-live="polite">1 / 10</span>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="Следующий слайд">→</button>
+          <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Закрыть просмотр">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="./assets/portfolio_01_slide1.png" alt="Просмотр слайда кейса" width="1920" height="1280">
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
