@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Демо 4 — Живой ETL-очиститель CSV прайсов</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demos.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html#cases">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Python • FastAPI • Next.js</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация демо">
+        <a href="../index.html#cases">Назад к портфолио</a>
+        <a
+          href="https://kwork.ru/user/s930"
+          class="nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу на Kwork</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container demo-main">
+    <div class="demo-topbar">
+      <a href="../index.html#cases" class="back-link">← Назад к портфолио</a>
+      <span class="demo-pill">Кейс 4 • Дедупликация + Нормализация прайса</span>
+    </div>
+
+    <div class="demo-hero">
+      <h1>Живой очиститель CSV-прайсов прямо в браузере</h1>
+      <p>Вставьте или загрузите свой CSV (или используйте встроенный пример с дублями, пустыми строками, неразрывными пробелами и разными валютами) и нажмите «Запустить очистку».</p>
+    </div>
+
+    <p class="demo-notice">Локальное демо в браузере, данные никуда не отправляются. Загруженный CSV обрабатывается только внутри вашей вкладки.</p>
+
+    <section class="demo-grid-2">
+      <div class="demo-panel">
+        <div class="panel-head">
+          <h2>Входной «грязный» CSV</h2>
+          <div class="toolbar-row" style="margin-bottom: 0;">
+            <label class="file-drop">
+              <span>Загрузить .csv</span>
+              <input type="file" id="etl-file-input" accept=".csv,text/csv">
+            </label>
+            <button type="button" class="demo-btn" id="etl-sample-btn">Сбросить пример</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="etl-input">Содержимое CSV (разделитель , или ;)</label>
+          <textarea id="etl-input" class="demo-textarea" spellcheck="false"></textarea>
+        </div>
+
+        <div class="toolbar-row" style="margin-bottom: 0;">
+          <button type="button" class="demo-btn primary" id="etl-run-btn">Запустить очистку</button>
+          <button type="button" class="demo-btn" id="etl-download-btn">Скачать чистый .csv</button>
+        </div>
+        <p id="etl-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="demo-panel">
+        <div class="panel-head">
+          <h2>Отчёт и очищенная таблица</h2>
+          <span class="demo-pill" id="etl-status-pill">Ожидание</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box"><span class="kpi-label">Строк было</span><span class="kpi-val" id="etl-kpi-before">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Стало чистых</span><span class="kpi-val" id="etl-kpi-after">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Удалено дублей</span><span class="kpi-val" id="etl-kpi-dups">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Пустых отброшено</span><span class="kpi-val" id="etl-kpi-empty">0</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="demo-table">
+            <thead id="etl-thead"></thead>
+            <tbody id="etl-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./demo-utils.js" defer></script>
+  <script src="./demo-etl.js" defer></script>
+</body>
+</html>

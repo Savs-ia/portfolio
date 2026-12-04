@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Демо 2 — Парсер каталога с дедупликацией и отчётом ошибок</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demos.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html#cases">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Python • FastAPI • Next.js</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация демо">
+        <a href="../index.html#cases">Назад к портфолио</a>
+        <a
+          href="https://kwork.ru/user/s930"
+          class="nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу на Kwork</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container demo-main">
+    <div class="demo-topbar">
+      <a href="../index.html#cases" class="back-link">← Назад к портфолио</a>
+      <span class="demo-pill">Кейс 2 • Валидация + Дедупликация SKU</span>
+    </div>
+
+    <div class="demo-hero">
+      <h1>Парсер каталога товаров: сбор, очистка и дедупликация</h1>
+      <p>Запустите тестовый сбор по встроенному каталогу, посмотрите пошаговый лог фильтрации дублей и битых карточек, поищите товары и выгрузите результат в CSV или JSON.</p>
+    </div>
+
+    <p class="demo-notice">Локальное демо в браузере на встроенной HTML-фикстуре: внешние запросы и сетевой парсинг чужих ресурсов не выполняются.</p>
+
+    <section class="demo-panel">
+      <div class="panel-head">
+        <h2>Панель запуска и фильтры</h2>
+        <div class="toolbar-row">
+          <button type="button" class="demo-btn primary" id="parser-run-btn">Запустить тестовый сбор</button>
+          <button type="button" class="demo-btn" id="parser-reset-btn">Очистить</button>
+          <button type="button" class="demo-btn" id="parser-csv-btn">Скачать .csv</button>
+          <button type="button" class="demo-btn" id="parser-json-btn">Скачать .json</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box"><span class="kpi-label">В источнике</span><span class="kpi-val" id="p-kpi-raw">0</span></div>
+        <div class="kpi-box"><span class="kpi-label">Валидных SKU</span><span class="kpi-val" id="p-kpi-ok">0</span></div>
+        <div class="kpi-box"><span class="kpi-label">Удалено дублей</span><span class="kpi-val" id="p-kpi-dup">0</span></div>
+        <div class="kpi-box"><span class="kpi-label">Ошибок цен</span><span class="kpi-val" id="p-kpi-err">0</span></div>
+      </div>
+
+      <pre id="parser-log" class="terminal-log" aria-live="polite">$ python -m src.main --fixture sample_catalog.html
+Готов к запуску. Нажмите «Запустить тестовый сбор».</pre>
+
+      <div class="toolbar-row">
+        <div style="flex: 2; min-width: 220px;">
+          <input type="text" id="parser-search" class="demo-input" placeholder="Поиск по названию или SKU..." autocomplete="off">
+        </div>
+        <div style="flex: 1; min-width: 170px;">
+          <select id="parser-category" class="demo-select" aria-label="Категория">
+            <option value="all">Все категории</option>
+            <option value="Периферия">Периферия</option>
+            <option value="Комплектующие">Комплектующие</option>
+            <option value="Аксессуары">Аксессуары</option>
+          </select>
+        </div>
+        <label class="check-item" style="padding: 9px 14px;">
+          <span class="check-left">
+            <input type="checkbox" id="parser-stock-only">
+            <span>Только в наличии</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>Артикул</th>
+              <th>Наименование</th>
+              <th>Категория</th>
+              <th>Цена</th>
+              <th>Наличие</th>
+            </tr>
+          </thead>
+          <tbody id="parser-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./demo-utils.js" defer></script>
+  <script src="./demo-parser.js" defer></script>
+</body>
+</html>

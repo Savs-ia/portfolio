@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Демо 5 — Интерактивный AppSec-аудит До / После</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demos.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html#cases">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Python • FastAPI • Next.js</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация демо">
+        <a href="../index.html#cases">Назад к портфолио</a>
+        <a
+          href="https://kwork.ru/user/s930"
+          class="nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу на Kwork</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container demo-main">
+    <div class="demo-topbar">
+      <a href="../index.html#cases" class="back-link">← Назад к портфолио</a>
+      <span class="demo-pill">Кейс 5 • OWASP Top 10 + Тесты защиты</span>
+    </div>
+
+    <div class="demo-hero">
+      <h1>AppSec-аудит кода: разбор уязвимостей «До / После»</h1>
+      <p>Выберите любую из 3 реальных проблем из аудита FastAPI-сервиса, переключите режим «До» / «После» и посмотрите реальные логи проверок pytest, ruff и bandit.</p>
+    </div>
+
+    <p class="demo-notice">Локальное демо в браузере на материалах кейса аудита, данные никуда не отправляются.</p>
+
+    <section class="demo-panel" style="margin-bottom: 22px;">
+      <div class="panel-head">
+        <h2>Разбор уязвимостей из отчёта аудита</h2>
+        <div class="toolbar-row" style="margin-bottom: 0;" id="audit-case-tabs"></div>
+      </div>
+
+      <div class="toolbar-row" style="justify-content: space-between;">
+        <div class="toolbar-row" style="margin-bottom: 0;">
+          <button type="button" class="demo-btn" id="mode-before-btn">До: уязвимый код</button>
+          <button type="button" class="demo-btn primary" id="mode-after-btn">После: безопасный код</button>
+        </div>
+        <span class="demo-pill" id="audit-severity-pill">PROTECTED</span>
+      </div>
+
+      <h3 id="audit-vuln-title" style="margin: 0 0 8px; color: #ffffff;"></h3>
+      <p id="audit-vuln-desc" style="margin: 0 0 16px; color: #d1d5db;"></p>
+
+      <pre id="audit-code-box" class="code-block safe"></pre>
+    </section>
+
+    <section class="demo-panel">
+      <div class="panel-head">
+        <h2>Подтверждение исправлений: автотесты и сканеры</h2>
+        <div class="toolbar-row" style="margin-bottom: 0;" id="audit-log-tabs"></div>
+      </div>
+      <pre id="audit-log-box" class="terminal-log" style="max-height: 300px;"></pre>
+    </section>
+  </main>
+
+  <script src="./demo-utils.js" defer></script>
+  <script src="./demo-audit.js" defer></script>
+</body>
+</html>

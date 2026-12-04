@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Демо 3 — Калькулятор сметы разработки</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demos.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html#cases">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Python • FastAPI • Next.js</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация демо">
+        <a href="../index.html#cases">Назад к портфолио</a>
+        <a
+          href="https://kwork.ru/user/s930"
+          class="nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу на Kwork</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container demo-main">
+    <div class="demo-topbar">
+      <a href="../index.html#cases" class="back-link">← Назад к портфолио</a>
+      <span class="demo-pill">Кейс 3 • Интерактивный расчёт + Печать</span>
+    </div>
+
+    <div class="demo-hero">
+      <h1>Интерактивный веб-калькулятор сметы и сроков</h1>
+      <p>Выбирайте тип решения, сложность, количество модулей и опции — стоимость и срок пересчитываются мгновенно, а готовую смету можно скачать или распечатать.</p>
+    </div>
+
+    <p class="demo-notice">Локальное демо в браузере, данные никуда не отправляются. В боевой версии итоговая цена дополнительно проверяется на сервере.</p>
+
+    <section class="demo-grid-2">
+      <div class="demo-panel no-print">
+        <div class="panel-head">
+          <h2>Параметры проекта</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="calc-type">Тип проекта</label>
+          <select id="calc-type" class="demo-select">
+            <option value="landing">Веб-калькулятор / лендинг с API (база 6 000 ₽)</option>
+            <option value="telegram_bot" selected>Telegram-бот с админкой и БД (база 7 500 ₽)</option>
+            <option value="parser">Парсер каталога с выгрузкой (база 5 500 ₽)</option>
+            <option value="fullstack_api">Личный кабинет / сервис Next.js + API (база 12 000 ₽)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="calc-complexity">Уровень проработки</label>
+          <select id="calc-complexity" class="demo-select">
+            <option value="mvp">Базовый MVP (×1.0)</option>
+            <option value="standard" selected>Стандарт под ключ (×1.4)</option>
+            <option value="enterprise">Расширенная система + роли RBAC (×2.0)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="calc-modules">
+            Количество интеграций и экранов/шагов: <strong id="calc-modules-val">4</strong>
+          </label>
+          <div class="range-wrap">
+            <span>1</span>
+            <input type="range" id="calc-modules" min="1" max="12" value="4">
+            <span>12</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Дополнительные опции</span>
+          <div class="check-list">
+            <label class="check-item">
+              <span class="check-left">
+                <input type="checkbox" id="calc-urgent">
+                <span>Срочное выполнение (+25% к разработке)</span>
+              </span>
+              <span class="demo-pill warn">Быстрее на ~35%</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left">
+                <input type="checkbox" id="calc-deploy" checked>
+                <span>Подготовка сборки и пошаговый запуск на сервере</span>
+              </span>
+              <span class="demo-pill">+2 500 ₽</span>
+            </label>
+            <label class="check-item">
+              <span class="check-left">
+                <input type="checkbox" id="calc-tests">
+                <span>Расширенный набор автотестов граничных сценариев</span>
+              </span>
+              <span class="demo-pill">+2 000 ₽</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel">
+        <div class="panel-head">
+          <h2>Расчётная смета</h2>
+          <span class="demo-pill" id="res-days-pill">Срок: 6 дн.</span>
+        </div>
+
+        <div class="summary-rows">
+          <div class="summary-line"><span>Выбранное направление</span><strong id="res-label">—</strong></div>
+          <div class="summary-line"><span>Базовая архитектура</span><span id="res-base">0 ₽</span></div>
+          <div class="summary-line"><span>Модули и шаги</span><span id="res-modules">0 ₽</span></div>
+          <div class="summary-line"><span>Опции (деплой и автотесты)</span><span id="res-options">0 ₽</span></div>
+          <div class="summary-line"><span>Надбавка за срочность</span><span id="res-urgency">0 ₽</span></div>
+          <div class="summary-line"><span>Ориентировочный срок (с буфером на проверку)</span><strong id="res-days">6 дн.</strong></div>
+          <div class="summary-total">
+            <span>Итого по смете</span>
+            <span id="res-total">0 ₽</span>
+          </div>
+        </div>
+
+        <div class="toolbar-row no-print">
+          <button type="button" class="demo-btn primary" id="calc-download-txt">Скачать смету (.txt)</button>
+          <button type="button" class="demo-btn" id="calc-print-btn">Печать / PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./demo-utils.js" defer></script>
+  <script src="./demo-calculator.js" defer></script>
+</body>
+</html>

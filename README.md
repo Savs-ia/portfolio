@@ -17,6 +17,7 @@ flowchart LR
 
 ### Структура файлов
 - `index.html` — главная страница витрины с 5 кейсами и модальным окном просмотра.
+- `demos/` — 5 интерактивных клиентских демо-приложений (`telegram-bot.html`, `catalog-parser.html`, `web-calculator.html`, `etl-csv-cleaner.html`, `security-audit.html`) и модульные скрипты (`demo-utils.js`, `demo-*.js`).
 - `styles.css` — адаптивные стили с локальной сеткой и тёмной палитрой.
 - `script.js` — фильтрация по стеку и безопасная логика галереи Lightbox.
 - `assets/` — 10 иллюстраций кейсов (`portfolio_01_slide1.png` ... `portfolio_05_slide2.png`).

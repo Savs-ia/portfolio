@@ -16,7 +16,7 @@
   const nextBtn = document.getElementById("lb-next");
   const closeBtn = document.getElementById("lb-close");
 
-  /** @type {Array<{src: string, alt: string, title: string}>} */
+  // Slide metadata list built from DOM triggers with relative-path validation.
   const slides = slideTriggers.map((trigger) => {
     const img = trigger.querySelector("img");
     const caption = trigger.querySelector(".slide-caption");
@@ -33,7 +33,7 @@
   });
 
   let activeSlideIndex = 0;
-  /** @type {HTMLElement | null} */
+  // Tracks opener button to restore focus on lightbox close.
   let lastFocusedTrigger = null;
 
   function applyFilter(filterKey) {
