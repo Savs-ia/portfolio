@@ -88,7 +88,7 @@
       const td = createEl(
         "td",
         "",
-        parsedItems.length ? "По текущим фильтрам ничего не найдено." : "Нажмите «Запустить тестовый сбор»."
+        parsedItems.length ? "По текущим фильтрам ничего не найдено." : "Нажмите «Запустить сбор»."
       );
       td.colSpan = 5;
       tr.appendChild(td);
@@ -136,7 +136,7 @@
     rejectedErrors = [];
     dedupCount = 0;
     if (logEl) {
-      logEl.textContent = "$ python -m src.main --fixture sample_catalog.html\nГотов к запуску.";
+      logEl.textContent = "$ python -m src.main --fixture sample_catalog.html\nГотов к работе.";
     }
     updateKpis(0);
     renderTable();
@@ -147,7 +147,7 @@
     const seenSkus = new Set();
     let seenCount = 0;
 
-    appendLog("[client] Проверка источника и лимита ответа: OK (локальная фикстура)");
+    appendLog("[старт] Источник проверен, загружаю тестовый каталог...");
 
     RAW_FIXTURE_ROWS.forEach((row, idx) => {
       const tid = window.setTimeout(() => {
@@ -155,10 +155,10 @@
         const priceNum = parseRubInt(row.priceRaw);
         if (priceNum === null) {
           rejectedErrors.push({ sku: row.sku, rawPrice: row.priceRaw, reason: "Invalid price" });
-          appendLog(`[pydantic] Изолирована битая карточка ${row.sku}: "${row.priceRaw}" -> summary.json`);
+          appendLog(`[пропуск] Битая карточка ${row.sku}: "${row.priceRaw}" -> в отчёт ошибок`);
         } else if (seenSkus.has(row.sku)) {
           dedupCount += 1;
-          appendLog(`[dedup] Пропущен дубль артикула ${row.sku} (${row.title})`);
+          appendLog(`[дубль] Пропущен повтор артикула ${row.sku} (${row.title})`);
         } else {
           seenSkus.add(row.sku);
           parsedItems.push({
@@ -168,14 +168,14 @@
             priceRub: priceNum,
             inStock: row.inStock,
           });
-          const formulaNote = row.title.startsWith("=") ? " [Formula Guard при CSV]" : "";
-          appendLog(`[ok] Добавлен ${row.sku}: ${row.title} (${formatRub(priceNum)})${formulaNote}`);
+          const formulaNote = row.title.startsWith("=") ? " [безопасный CSV]" : "";
+          appendLog(`[товар] Добавлен ${row.sku}: ${row.title} (${formatRub(priceNum)})${formulaNote}`);
         }
         updateKpis(seenCount);
         renderTable();
 
         if (idx === RAW_FIXTURE_ROWS.length - 1) {
-          appendLog(`[done] Завершено: уникальных ${parsedItems.length}, дублей ${dedupCount}, ошибок ${rejectedErrors.length}.`);
+          appendLog(`[готово] Итог: уникальных ${parsedItems.length}, дублей ${dedupCount}, с ошибками ${rejectedErrors.length}.`);
         }
       }, (idx + 1) * 180);
       timerIds.push(tid);

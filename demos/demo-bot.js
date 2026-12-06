@@ -23,7 +23,7 @@
     {
       id: 101,
       name: "Алексей",
-      contact: "Код: ID-401",
+      contact: "Номер ID-401",
       budget: "до 15 000 ₽",
       task: "Сбор заявок на замер окон + отчёт CSV",
       status: "В работе",
@@ -31,7 +31,7 @@
     {
       id: 102,
       name: "Мария",
-      contact: "Код: ID-402",
+      contact: "Номер ID-402",
       budget: "от 15 000 ₽",
       task: "Калькулятор записи клиентов с админкой",
       status: "Новая",
@@ -83,7 +83,7 @@
     step = "name";
     addMessage(
       "bot",
-      "Здравствуйте! Я приму вашу заявку в 4 коротких шага.\nШаг 1/4: Как к вам обращаться? (минимум 2 буквы)"
+      "Здравствуйте! Помогу оформить заявку — всего 4 вопроса.\nШаг 1 из 4: Как вас зовут?"
     );
     setQuickReplies(["Иван", "Елена"]);
     if (inputEl instanceof HTMLInputElement) {
@@ -94,40 +94,40 @@
 
   const STEP_HANDLERS = {
     idle() {
-      addMessage("bot", "Нажмите /start или отправьте команду /start, чтобы начать заявку.");
+      addMessage("bot", "Нажмите кнопку /start, чтобы оставить заявку.");
       setQuickReplies(["/start"]);
     },
     name(text) {
       if (text.length < 2 || /^\d+$/.test(text)) {
-        showError("Имя должно содержать минимум 2 символа и не состоять из одних цифр.");
-        addMessage("bot", "Пожалуйста, укажите корректное имя (например, Иван).");
+        showError("Имя должно содержать минимум 2 буквы и не состоять только из цифр.");
+        addMessage("bot", "Пожалуйста, напишите имя буквами (например, Иван).");
         return;
       }
       draft.name = text;
       step = "contact";
       addMessage(
         "bot",
-        `Приятно познакомиться, ${text}!\nШаг 2/4: Введите 11-значный телефон (формат +7 XXX XXX-XX-XX) или тестовый код (например, ID-705).`
+        `Приятно познакомиться, ${text}!\nШаг 2 из 4: Оставьте телефон (+7 XXX XXX-XX-XX) или выберите тестовый номер ID-705 кнопкой ниже.`
       );
       setQuickReplies(["ID-705", "ID-812"]);
       if (inputEl instanceof HTMLInputElement) {
-        inputEl.placeholder = "+7 ... или код вида ID-705";
+        inputEl.placeholder = "Телефон +7... или нажмите ID-705";
       }
     },
     contact(text) {
       if (!PHONE_INPUT_RE.test(text) && !CLIENT_CODE_RE.test(text)) {
-        showError("Неверный формат контакта: нужен телефон (+7/8 и 10 цифр) или код ID-XXX.");
+        showError("Укажите российский номер (11 цифр) или выберите тестовый вариант вроде ID-705.");
         addMessage(
           "bot",
-          "Проверьте формат: введите российский номер (11 цифр) или тестовый код вида ID-705."
+          "Не похоже на контакт: введите номер из 11 цифр (+7 или 8) либо нажмите кнопку ID-705 ниже."
         );
         return;
       }
       draft.contact = PHONE_INPUT_RE.test(text)
         ? `Тел: ***-${text.replace(/\D/g, "").slice(-4)}`
-        : `Код: ${text.toUpperCase()}`;
+        : `Номер ${text.toUpperCase()}`;
       step = "budget";
-      addMessage("bot", "Шаг 3/4: Какой ориентировочный бюджет? Выберите кнопку или напишите сумму.");
+      addMessage("bot", "Шаг 3 из 4: На какой бюджет ориентируетесь? Выберите вариант или напишите свой.");
       setQuickReplies(["до 5 000 ₽", "5 000 – 15 000 ₽", "от 15 000 ₽"]);
       if (inputEl instanceof HTMLInputElement) {
         inputEl.placeholder = "Например: 10 000 ₽";
@@ -136,18 +136,18 @@
     budget(text) {
       const digits = text.replace(/\D/g, "");
       if (digits && Number(digits) < 500 && !text.includes("000")) {
-        showError("Укажите сумму не ниже 500 ₽ или выберите вариант кнопкой.");
+        showError("Укажите сумму от 500 ₽ или выберите вариант кнопкой.");
         return;
       }
       draft.budget = text;
       step = "task";
-      addMessage("bot", "Шаг 4/4: Опишите задачу в 1–2 предложениях.");
+      addMessage("bot", "Шаг 4 из 4: Расскажите кратко о задаче в 1–2 предложениях.");
       setQuickReplies([
         "Бот приёма заявок для сайта услуг",
         "Автоматическая выгрузка заказов в Excel",
       ]);
       if (inputEl instanceof HTMLInputElement) {
-        inputEl.placeholder = "Коротко опишите задачу...";
+        inputEl.placeholder = "Например: нужен бот для записи клиентов...";
       }
     },
     task(text) {
@@ -169,7 +169,7 @@
       step = "idle";
       addMessage(
         "bot",
-        `Готово! Заявка #${newLead.id} сохранена и появилась в админ-панели справа.\nВы можете сменить её статус или скачать CSV.`
+        `Готово! Заявка #${newLead.id} появилась в таблице справа.\nУ неё можно сменить статус или сразу скачать список в CSV.`
       );
       setQuickReplies(["/start"]);
       if (inputEl instanceof HTMLInputElement) {
@@ -181,7 +181,7 @@
   function handleUserText(rawText) {
     const text = String(rawText || "").trim();
     if (!text) {
-      showError("Пустой ввод отклонён (защита FSM от пустых сообщений).");
+      showError("Напишите ответ — пустое сообщение бот не отправит.");
       return;
     }
     showError("");
@@ -271,7 +271,7 @@
   renderAdminTable();
   addMessage(
     "bot",
-    "Демо-режим активен. Нажмите кнопку «/start — Начать диалог», чтобы протестировать сбор и валидацию заявки."
+    "Нажмите «/start — Оставить заявку» вверху или кнопку ниже, чтобы проверить сбор заявок и админ-таблицу."
   );
   setQuickReplies(["/start"]);
 })();

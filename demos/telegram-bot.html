@@ -9,7 +9,7 @@
     content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'"
   >
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Демо 1 — Симулятор Telegram-бота и админ-панель</title>
+  <title>Демо 1 — Демо Telegram-бота для заявок</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./demos.css">
 </head>
@@ -29,7 +29,7 @@
           class="nav-cta"
           target="_blank"
           rel="noopener noreferrer"
-        >Обсудить задачу на Kwork</a>
+        >Написать на Kwork</a>
       </nav>
     </div>
   </header>
@@ -37,21 +37,21 @@
   <main class="container demo-main">
     <div class="demo-topbar">
       <a href="../index.html#cases" class="back-link">← Назад к портфолио</a>
-      <span class="demo-pill">Кейс 1 • Конечный автомат (FSM) + CSV</span>
+      <span class="demo-pill">Кейс 1 • Пошаговый бот + выгрузка в CSV</span>
     </div>
 
     <div class="demo-hero">
-      <h1>Симулятор Telegram-бота приёма заявок + Админка</h1>
-      <p>Нажмите <code>/start</code>, пройдите шаги валидации (имя, телефон или код клиента, бюджет, задача) и посмотрите, как заявка сразу попадает в админку и выгружается в CSV.</p>
+      <h1>Демо Telegram-бота для заявок</h1>
+      <p>Нажмите <code>/start</code> и оставьте тестовую заявку — бот проверит поля, добавит её в админку и подготовит к выгрузке в CSV.</p>
     </div>
 
-    <p class="demo-notice">Локальное демо в браузере, данные никуда не отправляются. Введённые строки хранятся только в памяти текущей вкладки.</p>
+    <p class="demo-notice">Демо работает локально в браузере — введённые данные никуда не отправляются.</p>
 
     <section class="demo-grid-2">
       <div class="demo-panel">
         <div class="panel-head">
           <h2>Чат с ботом</h2>
-          <button type="button" class="demo-btn primary" id="bot-start-btn">/start — Начать диалог</button>
+          <button type="button" class="demo-btn primary" id="bot-start-btn">/start — Оставить заявку</button>
         </div>
 
         <div id="bot-chat" class="chat-window" aria-live="polite"></div>
@@ -62,7 +62,7 @@
             type="text"
             id="bot-input"
             class="demo-input"
-            placeholder="Нажмите /start или введите ответ..."
+            placeholder="Нажмите /start или напишите сообщение..."
             maxlength="200"
             autocomplete="off"
           >

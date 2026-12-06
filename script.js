@@ -23,7 +23,7 @@
     const cardTitle = trigger.closest(".case-card")?.querySelector("h3");
     const rawSrc = img?.getAttribute("src") || "";
     const safeSrc = ALLOWED_SLIDE_RE.test(rawSrc) ? rawSrc : "./assets/portfolio_01_slide1.png";
-    const titlePrefix = cardTitle?.textContent?.trim() || "Кейс портфолио";
+    const titlePrefix = cardTitle?.textContent?.trim() || "Кейс";
     const slideLabel = caption?.textContent?.trim() || "";
     return {
       src: safeSrc,

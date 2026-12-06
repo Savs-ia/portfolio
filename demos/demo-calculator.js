@@ -13,7 +13,7 @@
   const COMPLEXITY_MULTIPLIER = {
     mvp: { label: "Базовый MVP (×1.0)", factor: 1.0 },
     standard: { label: "Стандарт под ключ (×1.4)", factor: 1.4 },
-    enterprise: { label: "Расширенная система + RBAC (×2.0)", factor: 2.0 },
+    enterprise: { label: "Расширенная система с ролями доступа (×2.0)", factor: 2.0 },
   };
 
   const MODULE_PRICE_RUB = 1200;
@@ -145,11 +145,11 @@
       "ПРЕДВАРИТЕЛЬНАЯ СМЕТА РАЗРАБОТКИ",
       "================================",
       `Направление: ${s.serviceLabel}`,
-      `Уровень: ${s.complexityLabel}`,
-      `Количество модулей/шагов: ${s.modules}`,
-      `Базовая архитектура: ${formatRub(s.baseRub)}`,
-      `Модули и интеграции: ${formatRub(s.modulesRub)}`,
-      `Доп. опции (деплой: ${s.needDeploy ? "да" : "нет"}, расширенные тесты: ${s.extraTests ? "да" : "нет"}): ${formatRub(s.optionsRub)}`,
+      `Сложность: ${s.complexityLabel}`,
+      `Количество экранов и интеграций: ${s.modules}`,
+      `Базовая основа: ${formatRub(s.baseRub)}`,
+      `Экраны и интеграции: ${formatRub(s.modulesRub)}`,
+      `Доп. опции (настройка сервера: ${s.needDeploy ? "да" : "нет"}, доп. автотесты: ${s.extraTests ? "да" : "нет"}): ${formatRub(s.optionsRub)}`,
       `Срочность (${s.isUrgent ? "да" : "нет"}): ${formatRub(s.urgencyRub)}`,
       "--------------------------------",
       `Ориентировочный срок: ${s.estimatedDays} дн. (с запасом на проверку)`,

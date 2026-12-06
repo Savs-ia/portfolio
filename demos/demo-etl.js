@@ -104,7 +104,7 @@
     const rawLines = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
     const nonBlankHeaderIdx = rawLines.findIndex((ln) => ln.trim().length > 0);
     if (nonBlankHeaderIdx === -1) {
-      showError("Входной CSV пуст. Вставьте строки или нажмите «Сбросить пример».");
+      showError("Поле пустое. Вставьте текст таблицы или нажмите «Сбросить пример».");
       return;
     }
 
@@ -156,7 +156,7 @@
       kpiEmpty.textContent = String(emptyDropped);
     }
     if (statusPill) {
-      statusPill.textContent = `Очищено: ${outRows.length} строк`;
+      statusPill.textContent = `Готово: ${outRows.length} строк`;
     }
 
     renderResultTable();
@@ -199,7 +199,7 @@
       return;
     }
     if (file.size > MAX_CSV_BYTES) {
-      showError("Файл слишком большой для браузерного превью (лимит 2 МБ).");
+      showError("Файл слишком большой для просмотра в браузере (лимит 2 МБ).");
       return;
     }
     const reader = new FileReader();
